@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing Test - High School Edition</title>
+    <meta name="description" content="A professional English writing test environment for high school students.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="test-header">
+            <div class="test-info">
+                <h1>Writing Test</h1>
+                <span class="test-type">Independent Writing Task</span>
+            </div>
+            <div class="test-stats">
+                <div class="stat-item">
+                    <span class="label">Time Remaining</span>
+                    <span id="timer" class="value">30:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Word Count</span>
+                    <span id="word-count" class="value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="test-content">
+            <section class="question-pane">
+                <h2>Student Information</h2>
+                <div class="student-form">
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="student-class">Class</label>
+                            <select id="student-class" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-number">Student Number</label>
+                            <input type="text" id="student-number" placeholder="e.g. 01" pattern="^[a-zA-Z0-9]+$"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name-en">Name in English</label>
+                            <input type="text" id="name-en" placeholder="Taro Yamada" pattern="^[a-zA-Z0-9\s]+$"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="name-jp">Name in Japanese</label>
+                            <input type="text" id="name-jp" placeholder="山田 太郎" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="writing-prompt">Writing Prompt / Question</label>
+                            <textarea id="writing-prompt" placeholder="Enter the topic or question here..." rows="3"
+                                required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="editor-pane">
+                <textarea id="essay-input" placeholder="Start typing your essay here..." spellcheck="false"></textarea>
+            </section>
+        </main>
+
+        <footer class="test-footer">
+            <button id="submit-btn" class="primary-btn">Submit Essay</button>
+        </footer>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Confirm Submission</h3>
+            <p>Are you sure you want to submit your essay? Once submitted, you cannot make further changes.</p>
+            <div class="essay-preview">
+                <h4>Essay Preview</h4>
+                <div id="preview-text"></div>
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-btn" class="secondary-btn">Back to Edit</button>
+                <button id="final-submit-btn" class="confirm-btn">Confirm and Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="success-screen" class="modal-overlay hidden">
+        <div class="modal-content success-card">
+            <div class="success-icon">✓</div>
+            <h3>Submission Complete!</h3>
+            <p>Your essay has been successfully submitted for review.</p>
+            <div class="final-stats">
+                <p>Final Word Count: <span id="final-word-count">0</span> words</p>
+            </div>
+            <button onclick="location.reload()" class="primary-btn">Start New Test</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
